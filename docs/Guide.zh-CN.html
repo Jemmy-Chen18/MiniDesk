@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MiniDesk · iPad 显示与外出访问</title>
+<style>
+:root { color-scheme: light dark; --bg:#f2f6f7;--panel:white;--ink:#152c40;--muted:#496070;--accent:#006f73;--hair:#d7e2e5;--tint:#e6f5f2;--note:#fff4d7;--deep:#805000 }
+@media(prefers-color-scheme:dark){:root{--bg:#12181e;--panel:#1b242e;--ink:#f4f8fb;--muted:#bbc9d7;--accent:#63dfd3;--hair:#394653;--tint:#153734;--note:#3d321d;--deep:#ffdb85}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:880px;margin:auto;padding:36px 20px 60px}
+a{color:var(--accent);text-underline-offset:4px}p{margin:8px 0 14px}h1,h2,h3{line-height:1.35;margin:0}h1{font-size:clamp(26px,5vw,38px);margin:10px 0 12px;letter-spacing:-.6px}h2{font-size:23px;margin-bottom:12px}h3{font-size:18px;margin-top:24px}h3:first-child{margin-top:0}
+header{padding:8px 2px 14px}header b,.over{font-size:13px;font-weight:700;letter-spacing:1.5px;color:var(--accent)}header p,small,footer{color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font-weight:600}nav a{text-decoration:none}
+section{margin-top:18px;padding:clamp(18px,4vw,32px);background:var(--panel);border:1px solid var(--hair);border-radius:20px}
+.over{display:block;margin:0 0 8px}.key{padding:14px 18px;background:var(--tint);border-radius:12px;margin:14px 0}
+kbd,code{background:var(--bg);border:1px solid var(--hair);font:600 .93em/2 ui-monospace,Menlo,monospace;padding:3px 6px;border-radius:6px;overflow-wrap:anywhere}
+aside{padding:14px 18px;border-radius:12px;color:var(--deep);background:var(--note);margin-top:14px}
+ol,ul{padding-left:23px;margin:8px 0 0}li{margin:8px 0}li::marker{color:var(--accent);font-weight:600}section>:last-child{margin-bottom:0}
+dl{display:grid;grid-template-columns:minmax(85px,1fr) 3fr;background:var(--bg);border-radius:12px;padding:12px 16px;margin:14px 0;gap:6px 18px}dt{color:var(--muted)}dd{margin:0;font-weight:500}
+details{border-top:1px solid var(--hair);padding:12px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--muted);margin-bottom:0}footer{font-size:13px;padding:22px 6px 0}label{cursor:pointer;display:flex;gap:10px;align-items:flex-start;margin:10px 0}input{flex:none;width:19px;height:19px;accent-color:var(--accent);margin-top:4px}progress{width:100%;height:10px;accent-color:var(--accent)}output{color:var(--accent);font-size:15px;font-weight:600}button{border:0;background:none;color:var(--accent);cursor:pointer;float:right;font:inherit}small{display:block;margin-top:10px}
+@media print{body{background:white;color:black;font-size:11pt}main{padding:0}nav,button{display:none}section{border:0;padding:8px}details>*{display:block}li,aside,dl,h3{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+<main>
+<header>
+<b>MiniDesk　/　Mac mini + iPad Pro</b>
+<h1>在身边用随航，出门后连回桌面</h1>
+<p>在 Mac 上打开 MiniDesk.app。点窗口左下角的语言按钮即可切换中英文。关掉窗口后，点菜单栏的横向 iPad 图标即可返回。使用随航时，iPad 无需安装其他应用。</p>
+<nav><a lang="en" href="Guide.en.html">English</a><a href="#near">随航连接</a><a href="#away">配置远程访问</a><a href="#test">出门前自测</a><a href="#help">排查与停用</a></nav>
+</header>
+<section id="near">
+<span class="over">01　/　就在 Mac 旁边</span>
+<h2>让 iPad 显示 Mac 桌面</h2>
+<div class="key">在连接到 Mac 的键盘上同时按 <kbd>Control</kbd> + <kbd>Option</kbd> + <kbd>Command</kbd> + <kbd>I</kbd>（字母 i）。MiniDesk 需在运行，Mac 已登录并解锁。重复按不会断开随航。</div>
+<ol>
+<li>两端用同一 Apple 账户登录并启用双重认证。用 USB 数据线直连，解锁 iPad 并点“信任”。无线使用时让设备相距不超过 10 米，开启 Wi-Fi、蓝牙和接力，关闭网络共享。<a href="https://support.apple.com/zh-cn/102597">苹果随航要求</a></li>
+<li>点“随航显示”右上角的刷新按钮。选择 iPad 和“镜像”，点“连接 iPad”。已经连接时，点“应用布局”。需要另一块工作区时选“扩展”。</li>
+<li>设备名旁的 ★ 表示已记住。第一次通过 MiniDesk 连接成功会记住设备，也能手动点“记住这台 iPad”。有记忆时只会重连那一台，清除后仅在随航列表中只有一台时自动选择。</li>
+<li>想在登录后自动尝试连接，可先退出 MiniDesk，将应用移到“应用程序”并重新打开，再开启“登录后打开”和“启动时尝试连接已记住的 iPad”。启动时最多等约一分钟查找设备。若系统要求批准登录项，打开“通用 › 登录项与扩展”。</li>
+</ol>
+<p><b>用系统菜单连接</b>　打开“显示器设置” → ＋ → “镜像或扩展到”（Mirror or extend to）下面的 iPad。选中 iPad，在“用途”（Use as）中选择镜像现有屏幕、主显示器或扩展。单选“连接键盘和鼠标”不会显示 Mac 桌面。<a href="https://support.apple.com/zh-cn/guide/mac-help/mchlf3c6f7ae/mac">苹果设置说明</a></p>
+<aside><b>只使用 iPad 显示时</b>　先在接有显示器的情况下验证快捷键和下方远程方案，再试断开显示器。随航依赖运行中的 macOS 会话，不能保证在冷启动、FileVault 解锁界面或完全无屏时可用。保留可临时接回的 HDMI 显示器或投影仪，勿为此关闭磁盘加密。自动调整布局仅限能识别目标的双屏环境。</aside>
+</section>
+<section id="away">
+<span class="over">02　/　首次配置</span>
+<h2>用 iPad 从外面操作这台 Mac</h2>
+<p>打开 MiniDesk 的“外出访问”。MiniDesk 检查本机状态、生成连接链接，也可以临时阻止 Mac 自动睡眠。安装、登录、网络和共享授权都由你在系统或对应客户端中完成。</p>
+<h3>1　让两台设备加入同一个 Tailscale 私网</h3>
+<p>在 Mac 安装 <a href="https://tailscale.com/download/mac">Tailscale 官方客户端</a>，在 iPad 安装 <a href="https://apps.apple.com/app/id1470499037">Tailscale</a> 和 <a href="https://apps.apple.com/app/id1663047912">Screens 5</a>。Screens 5 含付费项目，先确认所在商店的可用性及费用。也可使用另一台 Mac 自带的“屏幕共享”客户端。</p>
+<p>在两端的 Tailscale 登录同一个个人账户，按系统提示批准官方网络扩展和 VPN 配置。确认 iPad 的设备列表中能看到这台 Mac 在线。推荐使用启用多重认证、只含可信设备的个人网络。如果已有其他 VPN，先检查是否冲突。<a href="https://tailscale.com/docs/install/mac">Mac 安装</a> · <a href="https://tailscale.com/docs/install/ios">iPad 安装</a></p>
+<h3>2　配置 Mac 的屏幕共享</h3>
+<ol>
+<li>先安装适用的 macOS 安全更新。点“共享设置”，或进入“系统设置 › 通用 › 共享”（General › Sharing）。点屏幕共享（Screen Sharing）旁的 ⓘ，根据系统提示在本机验证身份。</li>
+<li><strong>先取消“VNC 检视器可以使用密码控制屏幕”</strong>（VNC viewers may control screen with password）。保留“任何人都可以请求控制屏幕”关闭。</li>
+<li>选“仅这些用户”（Only these users）。先用 ＋ 添加你自己的本地 Mac 账户，确认已列出，再移除多余的组及用户，例如 Administrators。检查名单后才打开“屏幕共享”。不需要开启远程登录或远程管理。<a href="https://support.apple.com/zh-sg/guide/mac-help/mh11848/mac">苹果屏幕共享说明</a></li>
+</ol>
+<aside><b>只在可信的网络中启用。</b> 开启后，本地局域网中的设备也可能访问到共享服务。Tailscale 不会自动把系统共享限制在私网接口上。无需在路由器上转发 TCP 5900，不要把 Mac 加入 DMZ。共享桌面时，接在 Mac 上的屏幕也可能显示你的操作。</aside>
+<h3>3　让主机在你外出时保持可用</h3>
+<p>短时间外出，在 MiniDesk 选 2、8、24 或 72 小时并点“临时保活”，保留应用运行。到期、手动结束或退出即停止。长时间外出可到“系统设置 › 节能”（Energy）开启“显示器关闭时，防止自动进入睡眠”（Prevent automatic sleeping when the display is off）。允许屏幕熄灭，保留锁屏密码。只开启网络唤醒不保证能从外网唤醒主机。</p>
+<p>离开前锁屏，保持 Mac 供电、联网并登录。macOS 图形版 Tailscale 依赖登录会话，注销、重启、断电或磁盘等待解锁时可能无法连回。<a href="https://tailscale.com/docs/how-to/run-unattended">Tailscale 的会话限制</a></p>
+<h3>4　在 iPad 上保存连接</h3>
+<p>回到 MiniDesk 点刷新。前两项就绪后，“连接”页显示二维码。用 iPad 相机扫描，或将复制的链接粘贴到 Screens 的快速连接（Quick Connect）。链接仅包含用户名、私网地址和端口，仍请妥善保管。<a href="https://help.edovia.com/en/screens-5/features/url-schemes">Screens 链接格式</a></p>
+<p><strong>如果 iPad 正在镜像自己要扫描的屏幕</strong>，先把 Mac 的私网 IP 和用户名记下来，断开随航后用下列参数在 Screens 里新建连接。二维码无法打开或未生成时也可这样做。</p>
+<dl>
+<dt>地址</dt><dd>在 iPad 的 Tailscale 设备列表选 Mac，复制它的 100.x.y.z 地址</dd>
+<dt>端口</dt><dd>5900（标准屏幕共享）</dd>
+<dt>认证</dt><dd>Mac 用户（Mac User）</dd>
+<dt>用户名</dt><dd>允许共享的 Mac 本地账户短名称</dd>
+<dt>密码</dt><dd>只在可信客户端的登录框输入 Mac 登录密码</dd>
+</dl>
+<p>在 Screens 保存后点开连接。若提示选择会话，选当前 Mac 用户的桌面。使用另一台已加入私网的 Mac 时，打开“屏幕共享”，新建连接并输入 Mac mini 的 Tailscale 地址。<a href="https://help.edovia.com/en/screens-5/getting-started/connecting">Screens 的自定义连接</a></p>
+</section>
+<section id="test">
+<span class="over">03　/　离家前</span>
+<h2>用手机热点做一次外网实测</h2>
+<p>保留 Mac 原来的网络，将 iPad 切到另一个网络。下方为手动清单，页面不会读取你的设备或保存输入。</p>
+<label><input type="checkbox">已断开随航并拔掉数据线。iPad 关闭家中 Wi-Fi 的自动连接，改用手机热点或蜂窝数据。</label>
+<label><input type="checkbox">iPad 的 Tailscale 已连接，Mac 在设备列表中在线。</label>
+<label><input type="checkbox">Screens 用私网地址登录成功，能移动鼠标、打开窗口并输入文字。</label>
+<label><input type="checkbox">在 Mac 上锁屏并等显示器熄灭后，仍能从 iPad 重新连接并解锁。保活时长覆盖行程。</label>
+<button type="button" id="reset">清空勾选</button><output aria-live="polite" id="count">已完成 0 / 4</output>
+<progress max="4" value="0" aria-label="出门前自测完成度"></progress>
+<small>本机“已响应”仅表示本机屏幕共享协议有响应。私网权限、登录密码、网络和实际画面需要通过上述步骤验证。</small>
+</section>
+<section id="help">
+<span class="over">04　/　需要时查看</span>
+<h2>排查与停用</h2>
+<details><summary>USB 已识别，仍找不到随航设备</summary><p>解锁 iPad，确认已信任这台 Mac，检查 Apple 账户、双重认证和接力。点刷新，再尝试系统“显示器”面板。如果设备改名或更换后快捷键无效，重新选定并记住设备。USB 设备出现仅说明连接线被识别，无法据此判断画面是否经 USB 传输。</p></details>
+<details><summary>屏幕共享状态异常或没有二维码</summary><p>确认 Tailscale 允许传入连接，Mac 当前在线且授权没有过期。检查私网访问规则是否允许自己的 iPad 访问 Mac 的 TCP 5900。使用其它安装位置、非标准地址或客户端无法返回在线状态时，MiniDesk 会保留手动连接方式。按上面的参数直接设置，勿打开旧版 VNC 密码。</p></details>
+<details><summary>外出访问失败或黑屏</summary><p>先用 Tailscale 查看 Mac 在线状态，检查睡眠、停电、网络及 VPN 冲突。确认系统的共享名单含你的本地账户，选择标准屏幕共享和 Mac 用户认证。若无显示器下画面异常，接回显示器对照测试。重启后如果停在磁盘解锁界面，需要现场处理。</p></details>
+<details><summary>如何完全关闭远程访问</summary><p>在 Mac 的“通用 › 共享”关闭屏幕共享，再按需断开 Tailscale 或从其管理后台移除丢失的设备。结束临时保活，恢复节能选项。退出 MiniDesk 不会关闭系统屏幕共享，也不会结束已经连接的随航。如要移除应用，先取消登录项，点击“清除记忆”，退出后移走应用。</p></details>
+</section>
+<footer>MiniDesk 1.1　·　Apple 芯片 Mac，macOS 14 或更新版本。采用本地临时签名，未做 Apple 公证。一键连接依赖未公开的 SidecarCore，系统升级后可能需要改用“显示器”菜单。设备标识和选项只保存在本机。MiniDesk 不存密码、不自建远控服务器，二维码在本机生成。</footer>
+</main>
+<script>
+const boxes=Array.from(document.querySelectorAll('input[type=checkbox]'))
+function update(){const n=boxes.filter(x=>x.checked).length;document.querySelector('progress').value=n;document.querySelector('output').textContent='已完成 '+n+' / '+boxes.length+(n===boxes.length?'　自测清单已勾完':'')}
+boxes.forEach(x=>x.addEventListener('change',update))
+document.querySelector('#reset').onclick=()=>{boxes.forEach(x=>x.checked=false);update()}
+update()
+</script></html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MiniDesk · Sidecar and remote access</title>
+<style>
+:root { color-scheme: light dark; --bg:#f2f6f7;--panel:white;--ink:#152c40;--muted:#496070;--accent:#006f73;--hair:#d7e2e5;--tint:#e6f5f2;--note:#fff4d7;--deep:#805000 }
+@media(prefers-color-scheme:dark){:root{--bg:#12181e;--panel:#1b242e;--ink:#f4f8fb;--muted:#bbc9d7;--accent:#63dfd3;--hair:#394653;--tint:#153734;--note:#3d321d;--deep:#ffdb85}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:880px;margin:auto;padding:36px 20px 60px}
+a{color:var(--accent);text-underline-offset:4px}p{margin:8px 0 14px}h1,h2,h3{line-height:1.35;margin:0}h1{font-size:clamp(26px,5vw,38px);margin:10px 0 12px;letter-spacing:-.6px}h2{font-size:23px;margin-bottom:12px}h3{font-size:18px;margin-top:24px}h3:first-child{margin-top:0}
+header{padding:8px 2px 14px}header b,.over{font-size:13px;font-weight:700;letter-spacing:1.5px;color:var(--accent)}header p,small,footer{color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font-weight:600}nav a{text-decoration:none}
+section{margin-top:18px;padding:clamp(18px,4vw,32px);background:var(--panel);border:1px solid var(--hair);border-radius:20px}
+.over{display:block;margin:0 0 8px}.key{padding:14px 18px;background:var(--tint);border-radius:12px;margin:14px 0}
+kbd,code{background:var(--bg);border:1px solid var(--hair);font:600 .93em/2 ui-monospace,Menlo,monospace;padding:3px 6px;border-radius:6px;overflow-wrap:anywhere}
+aside{padding:14px 18px;border-radius:12px;color:var(--deep);background:var(--note);margin-top:14px}
+ol,ul{padding-left:23px;margin:8px 0 0}li{margin:8px 0}li::marker{color:var(--accent);font-weight:600}section>:last-child{margin-bottom:0}
+dl{display:grid;grid-template-columns:minmax(85px,1fr) 3fr;background:var(--bg);border-radius:12px;padding:12px 16px;margin:14px 0;gap:6px 18px}dt{color:var(--muted)}dd{margin:0;font-weight:500}
+details{border-top:1px solid var(--hair);padding:12px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--muted);margin-bottom:0}footer{font-size:13px;padding:22px 6px 0}label{cursor:pointer;display:flex;gap:10px;align-items:flex-start;margin:10px 0}input{flex:none;width:19px;height:19px;accent-color:var(--accent);margin-top:4px}progress{width:100%;height:10px;accent-color:var(--accent)}output{color:var(--accent);font-size:15px;font-weight:600}button{border:0;background:none;color:var(--accent);cursor:pointer;float:right;font:inherit}small{display:block;margin-top:10px}
+@media print{body{background:white;color:black;font-size:11pt}main{padding:0}nav,button{display:none}section{border:0;padding:8px}details>*{display:block}li,aside,dl,h3{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+<main>
+<header>
+<b>MiniDesk　/　Mac mini + iPad Pro</b>
+<h1>Use your iPad at your desk and on the go</h1>
+<p>Open MiniDesk.app on your Mac. Switch languages at the bottom left of the window. To return after closing it, click the iPad icon in the menu bar. Sidecar works without installing an iPad app.</p>
+<nav><a lang="zh-Hans" href="Guide.zh-CN.html">简体中文</a><a href="#near">Sidecar</a><a href="#away">Remote access</a><a href="#test">Travel checklist</a><a href="#help">Troubleshooting</a></nav>
+</header>
+<section id="near">
+<span class="over">01　/　AT YOUR DESK</span>
+<h2>Show your Mac desktop on iPad</h2>
+<div class="key">Press <kbd>Control</kbd> + <kbd>Option</kbd> + <kbd>Command</kbd> + <kbd>I</kbd> on the Mac keyboard. Keep MiniDesk running with the Mac signed in and unlocked. Pressing the shortcut again leaves an active session connected.</div>
+<ol>
+<li>Use the same Apple Account with two-factor authentication on both devices. For USB, connect a data cable directly, unlock your iPad and tap Trust. For wireless use, stay within 10 metres, enable Wi-Fi, Bluetooth and Handoff, and turn off Internet Sharing and Personal Hotspot. See <a href="https://support.apple.com/en-us/102597">Apple’s Sidecar requirements</a>.</li>
+<li>On the Sidecar tab, click Refresh. Select the iPad, choose Mirror and click Connect iPad. For an existing connection, click Apply layout. Choose Extend for a separate workspace.</li>
+<li>A star marks the saved iPad. MiniDesk saves it after a successful connection. You can also click Remember this iPad. The shortcut targets only the saved device. After you click Forget, the shortcut can connect if exactly one iPad is available.</li>
+<li>For automatic attempts after login, quit MiniDesk, move it to Applications and reopen it. Enable Open at login and Connect to saved iPad at launch. MiniDesk looks for the iPad for up to a minute after launch. If macOS requests approval, go to General › Login Items &amp; Extensions.</li>
+</ol>
+<p><b>Use macOS controls</b>　Open Displays → + and choose the iPad under Mirror or extend to. Click the iPad and choose a mode under Use as. Linking the keyboard and mouse alone keeps the iPad on its own desktop. See <a href="https://support.apple.com/guide/mac-help/mchlf3c6f7ae/mac">Apple’s setup guide</a>.</p>
+<aside><b>Planning to unplug the monitor?</b> Test your shortcut and remote access first. Sidecar depends on a running macOS session. Cold starts, FileVault unlock and setups without a physical display may require a monitor. Keep one available and leave disk encryption on. Automatic layout changes require two displays with an identifiable target.</aside>
+</section>
+<section id="away">
+<span class="over">02　/　ONE-TIME SETUP</span>
+<h2>Control your Mac from another network</h2>
+<p>Open Remote in MiniDesk to check the Mac, create a connection link or keep the host awake. You install the clients, sign in and approve network and sharing permissions yourself.</p>
+<h3>1　Join the same Tailscale network</h3>
+<p>Install <a href="https://tailscale.com/download/mac">Tailscale for Mac</a>. On the iPad, install <a href="https://apps.apple.com/app/id1470499037">Tailscale</a> and <a href="https://apps.apple.com/app/id1663047912">Screens 5</a>. Check availability and pricing in your region. Screens offers in-app purchases. Another Mac can use the built-in Screen Sharing client.</p>
+<p>Sign in to the same personal tailnet on both devices. Approve the official network extension and VPN configuration as prompted. The Mac should appear online in the iPad device list. Use multi-factor authentication and limit the network to trusted devices. Check for conflicts with other VPNs. See the <a href="https://tailscale.com/docs/install/mac">Mac</a> and <a href="https://tailscale.com/docs/install/ios">iPad</a> installation instructions.</p>
+<h3>2　Set up Screen Sharing on the Mac</h3>
+<ol>
+<li>Install applicable macOS security updates. Click Sharing or open System Settings › General › Sharing. Click the info button next to Screen Sharing and authenticate locally when prompted.</li>
+<li><strong>Turn off “VNC viewers may control screen with password”.</strong> Leave requests from arbitrary users disabled.</li>
+<li>Select Only these users. Add your local Mac account first, verify it is listed, then remove any unnecessary users or groups, including Administrators if appropriate. Review the list before enabling Screen Sharing. Leave Remote Login and Remote Management off for this setup. See <a href="https://support.apple.com/guide/mac-help/mh11848/mac">Apple’s sharing controls</a>.</li>
+</ol>
+<aside><b>Use trusted networks.</b> Screen Sharing may also be reachable from the local network. Tailscale does not automatically restrict macOS services to its interface. Avoid forwarding TCP 5900 or putting the Mac in a router DMZ. People near an attached monitor may see what you do on the shared desktop.</aside>
+<h3>3　Keep the Mac available</h3>
+<p>For a short trip, choose 2, 8, 24 or 72 hours and click Keep awake. Leave MiniDesk running. The timer ends when it expires, you click Stop or you quit. For a longer trip, consider enabling Prevent automatic sleeping when the display is off in System Settings › Energy. The display can sleep and the Mac can lock. Leave the password requirement enabled. Wake for network access alone may be insufficient away from home.</p>
+<p>Lock the Mac before leaving. Keep it powered, connected and signed in. The graphical Tailscale clients on macOS rely on a login session. Logging out, restarting, losing power or reaching the disk unlock screen can interrupt access. See <a href="https://tailscale.com/docs/how-to/run-unattended">Tailscale’s session requirements</a>.</p>
+<h3>4　Save your connection on iPad</h3>
+<p>Click Refresh. When the first two checks pass, the Connect tab displays a QR code. Scan it with the iPad or paste the link into Quick Connect in Screens. Treat this link as private. It includes a username, private address and port, and omits the password. See <a href="https://help.edovia.com/en/screens-5/features/url-schemes">Screens URL formats</a>.</p>
+<p><strong>Using the iPad as your only screen?</strong> Note the Mac’s private IP and username first. Disconnect Sidecar, then add a custom connection in Screens. You can use the same steps if the QR code is unavailable.</p>
+<dl>
+<dt>Host</dt><dd>Select the Mac in Tailscale on the iPad and copy its 100.x.y.z address</dd>
+<dt>Port</dt><dd>5900 for standard Screen Sharing</dd>
+<dt>Authentication</dt><dd>Mac User</dd>
+<dt>Username</dt><dd>Short name of the allowed local account</dd>
+<dt>Password</dt><dd>Enter the Mac login password only in the trusted client’s sign-in prompt</dd>
+</dl>
+<p>Save and open the connection. Select your current desktop if prompted. From another Mac on the tailnet, open Screen Sharing and connect to the Mac mini’s Tailscale address. See <a href="https://help.edovia.com/en/screens-5/getting-started/connecting">custom connections in Screens</a>.</p>
+</section>
+<section id="test">
+<span class="over">03　/　BEFORE YOU LEAVE</span>
+<h2>Test with a phone hotspot</h2>
+<p>Leave the Mac on its usual network and switch the iPad to a separate connection. Tick each item manually. This page does not inspect devices or save your answers.</p>
+<label><input type="checkbox">I disconnected Sidecar and unplugged USB. The iPad is using a phone hotspot or cellular data away from my home Wi-Fi.</label>
+<label><input type="checkbox">Tailscale is connected on the iPad and shows the Mac online.</label>
+<label><input type="checkbox">I signed in to Screens using the private address, moved the pointer, opened a window and typed some text.</label>
+<label><input type="checkbox">I locked the Mac, waited for the display to turn off, then reconnected and unlocked it. The wake timer covers my trip.</label>
+<button type="button" id="reset">Reset</button><output aria-live="polite" id="count">0 of 4 complete</output>
+<progress max="4" value="0" aria-label="Travel checklist"></progress>
+<small>Responding means the Mac answered a local Screen Sharing check. Use the steps above to verify network access, authentication and an interactive desktop.</small>
+</section>
+<section id="help">
+<span class="over">04　/　REFERENCE</span>
+<h2>Troubleshooting and shutdown</h2>
+<details><summary>USB is detected but Sidecar is unavailable</summary><p>Unlock and trust the Mac, verify the Apple Account, two-factor authentication and Handoff, refresh and try Displays. Remember the iPad again if you replaced it. USB detection alone cannot establish which transport carries the image.</p></details>
+<details><summary>Screen Sharing is unavailable or the code is missing</summary><p>Check that Tailscale allows incoming connections, the Mac is online and its authorization is current. Your tailnet rules must allow your iPad to reach TCP 5900 on the Mac. Unusual installation paths, custom IP ranges and missing online status can prevent QR creation. Use the manual settings above and keep VNC password access off.</p></details>
+<details><summary>Cannot connect or see a desktop</summary><p>Check power, sleep, network access and competing VPNs. Verify your local account is on the sharing list, then select standard Screen Sharing and Mac User authentication. If a headless Mac shows a blank desktop, reconnect a monitor to compare. Disk unlock after a reboot can require on-site help.</p></details>
+<details><summary>Turn off remote access</summary><p>Turn off Screen Sharing in General › Sharing. Disconnect Tailscale as needed, or revoke a lost device in the admin console. Stop Keep Awake and restore your Energy settings. Quitting MiniDesk leaves system sharing and active Sidecar sessions alone. To remove the app, disable its login item, click Forget, quit and move the app to the Trash.</p></details>
+</section>
+<footer>MiniDesk 1.1 · Apple silicon, macOS 14 or later. Local ad hoc signature, no Apple notarization. One-click connection depends on the undocumented SidecarCore framework. Use Displays if a system update changes it. Device identifiers and settings stay on the Mac. MiniDesk generates QR codes locally and stores no passwords. macOS provides the remote desktop service.</footer>
+</main>
+<script>
+const boxes=Array.from(document.querySelectorAll('input[type=checkbox]'))
+function update(){const n=boxes.filter(x=>x.checked).length;document.querySelector('progress').value=n;document.querySelector('output').textContent=n+' of '+boxes.length+' complete'}
+boxes.forEach(x=>x.addEventListener('change',update))
+document.querySelector('#reset').onclick=()=>{boxes.forEach(x=>x.checked=false);update()}
+update()
+</script></html>
